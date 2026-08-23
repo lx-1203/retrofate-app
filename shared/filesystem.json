@@ -1,0 +1,104 @@
+{
+  "type": "folder",
+  "displayName": "内部存储",
+  "children": {
+    "文档": {
+      "type": "folder",
+      "displayName": "文档",
+      "children": {
+        "TDS研究报告_机密.txt": {
+          "type": "file",
+          "id": "doc_tds_report",
+          "displayName": "TDS研究报告_机密.txt",
+          "fileType": "txt",
+          "size": "24KB",
+          "date": "2024-06-15",
+          "locked": false,
+          "clueId": "clue_002",
+          "content": "=== 机密文件 — 溯命科技内部 ===\n\n时空错位综合征（TDS）临床研究报告\n报告编号：TDS-III-2024-0067\n\n一、概述\nTDS（Temporal Dissonance Syndrome）是由平行时空穿越引起的量子相位失调综合征。患者身体的量子态与当前时间线产生偏差，导致一系列生理症状。\n\n二、症状分级\nⅠ级（轻度）：头痛、间歇性鼻腔出血\nⅡ级（中度）：记忆闪回、肢体刺痛、感官异常\nⅢ级（重度）：内脏位移感、器官功能障碍\nⅣ级（末期）：全身器官衰竭、死亡\n\n三、治疗方案\n目前唯一有效的抑制药物为TDS-7（商品名：时维宁）。\n⚠ 注意：TDS-7长期使用存在以下副作用：\n  - 肝脏不可逆损伤（概率：67%）\n  - 认知功能下降（概率：43%）\n  - 二次量子相位偏差（概率：31%）\n\n四、结论\n建议继续扩大TDS-7的市场推广。副作用信息不宜对外公布。\n\n=== 报告结束 ==="
+        },
+        "温怀瑜的遗书.txt": {
+          "type": "file",
+          "id": "doc_huaiyu_letter",
+          "displayName": "温怀瑜的遗书.txt",
+          "fileType": "txt",
+          "size": "3KB",
+          "date": "2010-04-20",
+          "locked": true,
+          "encrypted": true,
+          "content": "████████████████████\n████ 加密文件 ████\n████ 需要密码 ████\n████████████████████"
+        },
+        "陆桂兰的告别信.txt": {
+          "type": "file",
+          "id": "doc_grandma_letter",
+          "displayName": "陆桂兰的告别信.txt",
+          "fileType": "txt",
+          "size": "2KB",
+          "date": "1998-03-12",
+          "locked": false,
+          "clueId": "clue_011",
+          "content": "望舒，我来看你了。\n\n我知道你牺牲在朝鲜，已经快五十年了。\n他们说有办法让我回到过去，再见你一面。\n代价是……大概是几年的寿命吧。\n\n但你知道吗？我不在乎。\n\n五十年了，我每天都在想你。\n想你把午饭让给路边的老太太的样子。\n想你走之前的那个早上，院子里的槐花开了。\n\n我只想再看你一眼。\n一眼就好。\n\n如果我回不来，这封信就当是我的告别。\n谢谢你给了我这辈子最好的时光。\n\n桂兰\n1998年春"
+        }
+      }
+    },
+    "图片": {
+      "type": "folder",
+      "displayName": "图片",
+      "children": {
+        "合影_2016年入学.jpg": {
+          "type": "file",
+          "id": "img_enrollment",
+          "displayName": "合影_2016年入学.jpg",
+          "fileType": "jpg",
+          "size": "3.2MB",
+          "date": "2016-09-01",
+          "locked": false,
+          "content": "[图片：南京农业大学2016级新生入学合影]\n人群中，一个穿白T恤的女孩正在对镜头笑。旁边站着一个表情冷淡的男生，似乎不太情愿被拍到。"
+        },
+        "公司年会.jpg": {
+          "type": "file",
+          "id": "img_company_gala",
+          "displayName": "公司年会.jpg",
+          "fileType": "jpg",
+          "size": "5.1MB",
+          "date": "2019-12-31",
+          "locked": false,
+          "content": "[图片：溯命科技2019年年会]\n台上，顾临渊正在致辞。台下第一排，温怀瑜的表情似乎在思考什么。两人的目光没有交汇。"
+        }
+      }
+    },
+    "下载": {
+      "type": "folder",
+      "displayName": "下载",
+      "children": {
+        "TDS患者互助论坛帖子合集.txt": {
+          "type": "file",
+          "id": "doc_forum_archive",
+          "displayName": "TDS患者互助论坛帖子合集.txt",
+          "fileType": "txt",
+          "size": "18KB",
+          "date": "2025-11-20",
+          "locked": false,
+          "content": "=== TDS患者互助论坛 ===\n\n帖子1：有人吃时维宁三年以上的吗？\n发帖人：匿名用户A\n我吃了三年半，最近开始掉头发，记忆力也变差了。医生说跟药没关系，但我总觉得不对劲。有人跟我一样吗？\n\n回复1：我吃了两年，确实有类似症状\n回复2：我只吃了一年多，还没什么感觉\n回复3：你们有没有想过……这药本身就有问题？\n\n帖子2：那个公司到底在干什么？\n发帖人：匿名用户B\n我查了一下溯命科技，他们的产品线很单一，就一个时维宁。但他们每年的利润高得吓人。一个药能赚这么多？\n\n回复1：垄断嘛\n回复2：他们的研发费用占比很低，你品品\n回复3：别乱说，人家是正经公司\n\n帖子3：【已删除】\n发帖人：匿名用户C\n（此帖子已被管理员删除）"
+        }
+      }
+    },
+    "溯命": {
+      "type": "folder",
+      "displayName": "溯命APP数据",
+      "children": {
+        "回溯记录备份.dat": {
+          "type": "file",
+          "id": "doc_regression_backup",
+          "displayName": "回溯记录备份.dat",
+          "fileType": "txt",
+          "size": "8KB",
+          "date": "2026-05-01",
+          "locked": true,
+          "encrypted": true,
+          "content": "████████ ENCRYPTED DATA ████████\n█ CODE: TEMPORAL-7X-2026 █\n█ STATUS: CORRUPTED █\n█████████████████████████████"
+        }
+      }
+    }
+  }
+}

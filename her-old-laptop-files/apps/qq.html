@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQ</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* ===== QQ 特有样式 ===== */
+    .qq-app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #F2F2F2;
+    }
+
+    /* QQ 顶部栏 */
+    .qq-topbar {
+      background: #12B7F5;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .qq-topbar .qq-logo {
+      width: 28px;
+      height: 28px;
+    }
+    .qq-topbar .qq-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      flex: 1;
+    }
+    .qq-topbar .qq-search {
+      width: 160px;
+      height: 28px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      border-radius: 14px;
+      padding: 0 12px;
+      font-size: 12px;
+      color: #fff;
+      outline: none;
+    }
+    .qq-topbar .qq-search::placeholder { color: rgba(255,255,255,0.7); }
+
+    /* QQ Tab 栏 */
+    .qq-tabs {
+      display: flex;
+      background: #fff;
+      border-bottom: 1px solid #E5E5E5;
+      flex-shrink: 0;
+    }
+    .qq-tab {
+      flex: 1;
+      padding: 10px 0;
+      text-align: center;
+      font-size: 13px;
+      color: #999;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .qq-tab.active {
+      color: #12B7F5;
+      font-weight: 500;
+    }
+    .qq-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 2px;
+      background: #12B7F5;
+      border-radius: 1px;
+    }
+    .qq-tab .badge {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 24px);
+      background: #FF4D4F;
+      color: #fff;
+      font-size: 9px;
+      min-width: 14px;
+      height: 14px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3px;
+    }
+
+    /* QQ 聊天列表 */
+    .qq-chat-list {
+      flex: 1;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .qq-chat-list::-webkit-scrollbar { width: 4px; }
+    .qq-chat-list::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+    .qq-chat-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-bottom: 0.5px solid #F0F0F0;
+      text-decoration: none;
+      color: inherit;
+    }
+    .qq-chat-item:hover { background: #F7F7F7; }
+    .qq-chat-item:active { background: #EFEFEF; }
+
+    .qq-chat-item .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .qq-chat-item .info {
+      flex: 1;
+      min-width: 0;
+    }
+    .qq-chat-item .info .name {
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .qq-chat-item .info .last-msg {
+      font-size: 12px;
+      color: #999;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .qq-chat-item .meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .qq-chat-item .meta .time {
+      font-size: 11px;
+      color: #BBB;
+    }
+    .qq-chat-item .meta .unread {
+      background: #FF4D4F;
+      color: #fff;
+      font-size: 9px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* QQ 底部导航 */
+    .qq-nav {
+      display: flex;
+      background: #fff;
+      border-top: 1px solid #E5E5E5;
+      flex-shrink: 0;
+      padding: 6px 0 10px;
+    }
+    .qq-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: #999;
+      font-size: 10px;
+      transition: color 0.2s;
+    }
+    .qq-nav-item.active { color: #12B7F5; }
+    .qq-nav-item svg { width: 22px; height: 22px; }
+
+    /* QQ 聊天气泡样式（区别于微信） */
+    .qq-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #F2F2F2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .qq-messages::-webkit-scrollbar { width: 4px; }
+    .qq-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+    .qq-msg {
+      display: flex;
+      gap: 8px;
+      max-width: 75%;
+      animation: msg-in 0.3s ease;
+    }
+    .qq-msg.self {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .qq-msg .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .qq-msg .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .qq-msg .sender-name {
+      font-size: 11px;
+      color: #999;
+      padding-left: 2px;
+    }
+    .qq-msg.self .sender-name { text-align: right; padding-right: 2px; }
+    .qq-msg .bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-break: break-word;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .qq-msg:not(.self) .bubble {
+      background: #fff;
+      color: #333;
+      border-top-left-radius: 4px;
+    }
+    .qq-msg.self .bubble {
+      background: #95EC69;
+      color: #333;
+      border-top-right-radius: 4px;
+    }
+    .qq-msg .msg-time {
+      font-size: 10px;
+      color: #BBB;
+      padding: 0 2px;
+    }
+    .qq-msg.self .msg-time { text-align: right; }
+
+    /* 日期分隔 */
+    .qq-date-sep {
+      text-align: center;
+      font-size: 11px;
+      color: #BBB;
+      padding: 4px 0;
+    }
+    .qq-date-sep span {
+      background: #DADADA;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #fff;
+    }
+
+    /* 线索高亮 */
+    .qq-msg .bubble .key-info {
+      color: #C62828;
+      font-weight: 600;
+    }
+    .qq-msg .bubble .clue-hint {
+      border-bottom: 1px dashed #C62828;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .qq-msg .bubble .clue-hint:hover {
+      background: rgba(198,40,40,0.08);
+    }
+
+    /* QQ 头像（更紧凑的圆角方形） */
+    .qq-avatar-round {
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="window-bar">
+      <div class="traffic-lights">
+        <button class="tl close" onclick="history.back()"></button>
+        <button class="tl minimize"></button>
+        <button class="tl maximize"></button>
+      </div>
+      <span class="title">QQ</span>
+    </div>
+    <div class="window-body" style="padding:0;">
+      <div class="qq-app">
+        <!-- 顶部栏 -->
+        <div class="qq-topbar">
+          <img class="qq-logo" src="../assets/icons/qq.svg" alt="QQ" style="border-radius:6px;">
+          <span class="qq-title">QQ</span>
+          <input class="qq-search" type="text" placeholder="搜索" readonly>
+        </div>
+
+        <!-- Tab 栏 -->
+        <div class="qq-tabs">
+          <div class="qq-tab active">消息<span class="badge">2</span></div>
+          <div class="qq-tab">联系人</div>
+          <div class="qq-tab">动态</div>
+        </div>
+
+        <!-- 聊天列表 -->
+        <div class="qq-chat-list">
+          <!-- 陆昭 -->
+          <a class="qq-chat-item" href="qq-lu.html">
+            <div class="avatar" style="background:linear-gradient(135deg,#4a9eff,#2d7fe0);">昭</div>
+            <div class="info">
+              <div class="name">陆昭</div>
+              <div class="last-msg">好。</div>
+            </div>
+            <div class="meta">
+              <span class="time">9/1 09:28</span>
+              <span class="unread">2</span>
+            </div>
+          </a>
+
+          <!-- 林小夏 -->
+          <a class="qq-chat-item" href="qq-xiaoxia.html">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="info">
+              <div class="name">林小夏（室友）</div>
+              <div class="last-msg">你不会又熬夜了吧？</div>
+            </div>
+            <div class="meta">
+              <span class="time">昨天</span>
+            </div>
+          </a>
+
+          <!-- 班级群 -->
+          <a class="qq-chat-item" href="qq-class.html">
+            <div class="avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">班</div>
+            <div class="info">
+              <div class="name">14级生物科学（2）班</div>
+              <div class="last-msg">张伟: 答辩时间出来了</div>
+            </div>
+            <div class="meta">
+              <span class="time">周三</span>
+            </div>
+          </a>
+
+          <!-- 周明 -->
+          <a class="qq-chat-item" href="qq-zhou.html">
+            <div class="avatar" style="background:linear-gradient(135deg,#4a90e2,#357abd);">明</div>
+            <div class="info">
+              <div class="name">周明学长</div>
+              <div class="last-msg">那个数据我发你邮箱了</div>
+            </div>
+            <div class="meta">
+              <span class="time">周一</span>
+            </div>
+          </a>
+
+          <!-- 溯命科技 -->
+          <a class="qq-chat-item" href="qq-suming.html">
+            <div class="avatar" style="background:linear-gradient(135deg,#0D8BD9,#0652DD);">溯</div>
+            <div class="info">
+              <div class="name">溯命科技-客服</div>
+              <div class="last-msg">您好，您已通过初筛...</div>
+            </div>
+            <div class="meta">
+              <span class="time">5/3</span>
+            </div>
+          </a>
+
+          <!-- 文件传输助手 -->
+          <a class="qq-chat-item" href="qq-file.html">
+            <div class="avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h6v7h6v9H6z"/></svg>
+            </div>
+            <div class="info">
+              <div class="name">文件传输助手</div>
+              <div class="last-msg">TDS测试报告.pdf</div>
+            </div>
+            <div class="meta">
+              <span class="time">4/28</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="qq-nav">
+          <div class="qq-nav-item active">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+            <span>消息</span>
+          </div>
+          <div class="qq-nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span>联系人</span>
+          </div>
+          <div class="qq-nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
+            <span>动态</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/common.js"></script>
+  <script>
+    Game.renderProgress();
+  </script>
+</body>
+</html>

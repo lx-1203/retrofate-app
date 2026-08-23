@@ -1,0 +1,400 @@
+/* phone.css — 手机外壳、屏幕、锁屏、桌面 */
+
+/* 手机外壳 */
+#phone {
+  position: relative;
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--bg-primary);
+  border-radius: 50px;
+  border: 4px solid #2a2a2a;
+  box-shadow:
+    0 0 0 2px #1a1a1a,
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 20px rgba(255,255,255,0.02);
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 刘海 */
+#phone::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 34px;
+  background: #000;
+  border-radius: 0 0 20px 20px;
+  z-index: 100;
+}
+
+/* 状态栏 */
+#status-bar {
+  height: var(--status-bar-height);
+  padding: 12px 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.status-left, .status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carrier {
+  font-size: 13px;
+}
+
+.signal {
+  font-size: 10px;
+  letter-spacing: -2px;
+}
+
+.network {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.battery-icon {
+  font-size: 14px;
+}
+
+/* 主屏幕 */
+#screen {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ====== 锁屏 ====== */
+#lockscreen {
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
+  cursor: pointer;
+}
+
+.lock-time {
+  font-size: 72px;
+  font-weight: 200;
+  letter-spacing: -2px;
+  margin-bottom: 4px;
+}
+
+.lock-date {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.lock-hint {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ====== 桌面 ====== */
+#desktop {
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 12px;
+  padding: 12px 8px;
+  justify-items: center;
+}
+
+.app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+  position: relative;
+  width: 70px;
+}
+
+.app-icon:active {
+  transform: scale(0.9);
+}
+
+.app-icon .icon-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.app-icon .icon-name {
+  font-size: 11px;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70px;
+}
+
+/* 通知角标 */
+.app-icon .badge {
+  position: absolute;
+  top: -4px;
+  right: 4px;
+  background: var(--accent-red);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* APP未解锁（灰显 + 锁图标） */
+.app-icon.locked {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.app-icon.locked::after {
+  content: '🔒';
+  position: absolute;
+  top: 18px;
+  font-size: 16px;
+}
+
+/* ====== APP视图 ====== */
+#app-view {
+  background: var(--bg-primary);
+}
+
+.app-header {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: rgba(28,28,30,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.back-btn {
+  color: var(--accent);
+  font-size: 17px;
+  background: none;
+  padding: 4px 8px 4px 0;
+}
+
+.app-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  margin-right: 60px; /* 平衡返回按钮 */
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ====== 底部导航栏 ====== */
+#nav-bar {
+  height: var(--nav-bar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-indicator {
+  width: 134px;
+  height: 5px;
+  background: var(--text-secondary);
+  border-radius: 3px;
+}
+
+/* ====== 序章弹窗 ====== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(10,10,30,0.95) 0%, rgba(0,0,0,0.98) 100%);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* 序章期间隐藏侧边栏和手机 */
+body.prologue-active #workspace {
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+body.prologue-active #bottom-hint,
+body.prologue-active .notification {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.prologue-box {
+  max-width: 420px;
+  padding: 48px 40px;
+  text-align: center;
+  background: rgba(15,15,40,0.85);
+  border: 1px solid rgba(0,212,255,0.12);
+  border-radius: 20px;
+  box-shadow:
+    0 0 60px rgba(0,212,255,0.06),
+    0 20px 60px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 201;
+}
+
+.prologue-content {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  min-height: 80px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.prologue-content .highlight {
+  color: var(--suming-highlight);
+  font-weight: 600;
+}
+
+.prologue-content .glow {
+  color: var(--suming-glow);
+  text-shadow: 0 0 10px var(--suming-glow);
+}
+
+.prologue-btn {
+  background: var(--accent);
+  color: white;
+  padding: 12px 40px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.prologue-btn:active {
+  opacity: 0.7;
+}
+
+/* ====== 通知 ====== */
+.notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(45,45,48,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 12px 20px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 300;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.notification.hidden {
+  transform: translateX(-50%) translateY(-100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notification-icon {
+  font-size: 20px;
+}
+
+.notification-text {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ====== 存档面板 ====== */
+.save-panel-content {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 24px;
+  width: 340px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.save-panel-content h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.close-panel-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-radius: 10px;
+  margin-top: 16px;
+  font-size: 15px;
+}

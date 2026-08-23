@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQ - 文件传输助手</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .qq-app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #F2F2F2;
+    }
+    .qq-chat-header {
+      background: #12B7F5;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .qq-chat-header .back-btn {
+      color: #fff;
+      font-size: 22px;
+      text-decoration: none;
+      line-height: 1;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .qq-chat-header .back-btn:hover { opacity: 0.8; }
+    .qq-chat-header .title-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .qq-chat-header .contact-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .qq-chat-header .contact-status {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+    .qq-chat-header .more-btn {
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .qq-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #F2F2F2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .qq-messages::-webkit-scrollbar { width: 4px; }
+    .qq-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+    .qq-date-sep {
+      text-align: center;
+      padding: 4px 0;
+    }
+    .qq-date-sep span {
+      background: #DADADA;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #fff;
+    }
+    .qq-msg {
+      display: flex;
+      gap: 8px;
+      max-width: 75%;
+      animation: msg-in 0.3s ease;
+    }
+    .qq-msg.self {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .qq-msg .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .qq-msg .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .qq-msg .bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .qq-msg:not(.self) .bubble {
+      background: #fff;
+      color: #333;
+      border-top-left-radius: 4px;
+    }
+    .qq-msg.self .bubble {
+      background: #95EC69;
+      color: #333;
+      border-top-right-radius: 4px;
+    }
+    .qq-msg .msg-time {
+      font-size: 10px;
+      color: #BBB;
+      padding: 0 2px;
+    }
+    .qq-msg.self .msg-time { text-align: right; }
+    .qq-msg .bubble .key-info {
+      color: #C62828;
+      font-weight: 600;
+    }
+    .qq-msg .bubble .clue-hint {
+      border-bottom: 1px dashed #C62828;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .qq-msg .bubble .clue-hint:hover {
+      background: rgba(198,40,40,0.08);
+    }
+
+    /* 文件卡片 */
+    .file-card {
+      background: #fff;
+      border: 1px solid #E8E8E8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .file-card:hover { background: #F8F8F8; }
+    .file-card .file-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .file-card .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .file-card .file-name {
+      font-size: 13px;
+      color: #333;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .file-card .file-size {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .qq-input-bar {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      background: #F5F5F5;
+      border-top: 1px solid #E0E0E0;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .qq-input-bar .tool-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .qq-input-bar .input-field {
+      flex: 1;
+      height: 34px;
+      background: #fff;
+      border: 1px solid #E0E0E0;
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: 13px;
+      outline: none;
+      color: #999;
+    }
+    .qq-input-bar .send-btn {
+      background: #12B7F5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="window-bar">
+      <div class="traffic-lights">
+        <button class="tl close" onclick="location.href='qq.html'"></button>
+        <button class="tl minimize"></button>
+        <button class="tl maximize"></button>
+      </div>
+      <span class="title">QQ - 文件传输助手</span>
+    </div>
+    <div class="window-body" style="padding:0;">
+      <div class="qq-app">
+        <div class="qq-chat-header">
+          <a class="back-btn" href="qq.html">‹</a>
+          <div class="title-wrap">
+            <span class="contact-name">文件传输助手</span>
+            <span class="contact-status">手机电脑互传</span>
+          </div>
+          <span class="more-btn">⋯</span>
+        </div>
+
+        <div class="qq-messages" id="qq-chat">
+
+          <div class="qq-date-sep"><span>2026年4月28日</span></div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">
+                <div class="file-card" onclick="Game.mark('CLUE_TDS_REPORT')">
+                  <div class="file-icon" style="background:#FF4D4F;">📄</div>
+                  <div class="file-info">
+                    <div class="file-name">TDS测试报告.pdf</div>
+                    <div class="file-size">2.3 MB · 已过期</div>
+                  </div>
+                </div>
+              </div>
+              <div class="msg-time">23:14</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">存一下，这个报告网上找不到了</div>
+              <div class="msg-time">23:14</div>
+            </div>
+          </div>
+
+          <div class="qq-date-sep"><span>2026年5月2日</span></div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">
+                <div class="file-card" onclick="Game.mark('CLUE_RESUME')">
+                  <div class="file-icon" style="background:#4CAF50;">📄</div>
+                  <div class="file-info">
+                    <div class="file-name">温晚_简历_2026.pdf</div>
+                    <div class="file-size">856 KB</div>
+                  </div>
+                </div>
+              </div>
+              <div class="msg-time">10:30</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">简历终版，明天投溯命科技</div>
+              <div class="msg-time">10:30</div>
+            </div>
+          </div>
+
+          <div class="qq-date-sep"><span>2026年8月5日</span></div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">
+                <div class="file-card" onclick="Game.mark('CLUE_PHOTO_OLD')">
+                  <div class="file-icon" style="background:#FF9800;">🖼</div>
+                  <div class="file-info">
+                    <div class="file-name">IMG_20160608_毕业合照.jpg</div>
+                    <div class="file-size">4.1 MB</div>
+                  </div>
+                </div>
+              </div>
+              <div class="msg-time">02:17</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">翻到了高中毕业照……那时候好青涩</div>
+              <div class="msg-time">02:17</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">
+                <div class="file-card" onclick="Game.mark('CLUE_GUZHENG_NOTE')">
+                  <div class="file-icon" style="background:#9C27B0;">📄</div>
+                  <div class="file-info">
+                    <div class="file-name">顾征_实验笔记_扫描件.pdf</div>
+                    <div class="file-size">12.7 MB · 已过期</div>
+                  </div>
+                </div>
+              </div>
+              <div class="msg-time">02:45</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">这个是周明学长发给我的，说是实验室清理时发现的。不知道为什么会给我</div>
+              <div class="msg-time">02:45</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="qq-input-bar">
+          <div class="tool-btn">😊</div>
+          <div class="tool-btn">⊕</div>
+          <div class="input-field">输入消息...</div>
+          <button class="send-btn">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/common.js"></script>
+  <script>
+    var chat = document.getElementById('qq-chat');
+    chat.scrollTop = chat.scrollHeight;
+    Game.renderProgress();
+  </script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQ - 林小夏</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .qq-app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #F2F2F2;
+    }
+    .qq-chat-header {
+      background: #12B7F5;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .qq-chat-header .back-btn {
+      color: #fff;
+      font-size: 22px;
+      text-decoration: none;
+      line-height: 1;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .qq-chat-header .back-btn:hover { opacity: 0.8; }
+    .qq-chat-header .title-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .qq-chat-header .contact-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .qq-chat-header .contact-status {
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+    .qq-chat-header .more-btn {
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .qq-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #F2F2F2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .qq-messages::-webkit-scrollbar { width: 4px; }
+    .qq-messages::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+    .qq-date-sep {
+      text-align: center;
+      padding: 4px 0;
+    }
+    .qq-date-sep span {
+      background: #DADADA;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      color: #fff;
+    }
+    .qq-msg {
+      display: flex;
+      gap: 8px;
+      max-width: 75%;
+      animation: msg-in 0.3s ease;
+    }
+    .qq-msg.self {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .qq-msg .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .qq-msg .bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .qq-msg .bubble {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .qq-msg:not(.self) .bubble {
+      background: #fff;
+      color: #333;
+      border-top-left-radius: 4px;
+    }
+    .qq-msg.self .bubble {
+      background: #95EC69;
+      color: #333;
+      border-top-right-radius: 4px;
+    }
+    .qq-msg .msg-time {
+      font-size: 10px;
+      color: #BBB;
+      padding: 0 2px;
+    }
+    .qq-msg.self .msg-time { text-align: right; }
+    .qq-msg .bubble .key-info {
+      color: #C62828;
+      font-weight: 600;
+    }
+    .qq-msg .bubble .clue-hint {
+      border-bottom: 1px dashed #C62828;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .qq-msg .bubble .clue-hint:hover {
+      background: rgba(198,40,40,0.08);
+    }
+    .qq-input-bar {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      background: #F5F5F5;
+      border-top: 1px solid #E0E0E0;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .qq-input-bar .tool-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .qq-input-bar .input-field {
+      flex: 1;
+      height: 34px;
+      background: #fff;
+      border: 1px solid #E0E0E0;
+      border-radius: 6px;
+      padding: 0 10px;
+      font-size: 13px;
+      outline: none;
+      color: #999;
+    }
+    .qq-input-bar .send-btn {
+      background: #12B7F5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="window-bar">
+      <div class="traffic-lights">
+        <button class="tl close" onclick="location.href='qq.html'"></button>
+        <button class="tl minimize"></button>
+        <button class="tl maximize"></button>
+      </div>
+      <span class="title">QQ - 林小夏</span>
+    </div>
+    <div class="window-body" style="padding:0;">
+      <div class="qq-app">
+        <div class="qq-chat-header">
+          <a class="back-btn" href="qq.html">‹</a>
+          <div class="title-wrap">
+            <span class="contact-name">林小夏（室友）</span>
+            <span class="contact-status">在线 · Wi-Fi</span>
+          </div>
+          <span class="more-btn">⋯</span>
+        </div>
+
+        <div class="qq-messages" id="qq-chat">
+
+          <div class="qq-date-sep"><span>2025年12月15日</span></div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">晚晚！你今天怎么了？在图书馆发呆了一下午</div>
+              <div class="msg-time">18:42</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">没事……就是想起了一些以前的事</div>
+              <div class="msg-time">18:45</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">跟陆昭有关？👀</div>
+              <div class="msg-time">18:45</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">……你怎么知道</div>
+              <div class="msg-time">18:46</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">拜托，你一发呆就是陆昭。大学四年了还这样，你俩到底怎么回事啊</div>
+              <div class="msg-time">18:47</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">我也不知道……高中的时候明明什么都能聊，上了大学之后他越来越冷了</div>
+              <div class="msg-time">18:50</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">大三之后连QQ都很少回了</div>
+              <div class="msg-time">18:50</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">那你不问问他？</div>
+              <div class="msg-time">18:51</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">问过。他说在忙课题。可是我昨天去<span class="clue-hint" onclick="Game.mark('CLUE_LU_MYSTERY')">他们实验室找他，他同学说他已经不在那个组了</span></div>
+              <div class="msg-time">18:53</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">啊？换组了？没跟你说？</div>
+              <div class="msg-time">18:53</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">没有……我给他打了三个电话都没接。最后回了一条消息说"在忙，晚点说"</div>
+              <div class="msg-time">18:55</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">然后就没有然后了</div>
+              <div class="msg-time">18:55</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">这个人……高中同学的时候不还挺好的吗？我记得他还帮你补过物理</div>
+              <div class="msg-time">18:57</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">对啊……高考前那段时间他每天晚上都在线陪我复习到12点。现在连消息都不回了</div>
+              <div class="msg-time">18:58</div>
+            </div>
+          </div>
+
+          <div class="qq-date-sep"><span>2026年4月12日</span></div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">小夏……我做了一个很奇怪的梦</div>
+              <div class="msg-time">07:15</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">什么梦？</div>
+              <div class="msg-time">07:30</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">梦到我又回到了高三那个夏天。陆昭站在学校天台上，风很大。他好像在等什么人</div>
+              <div class="msg-time">07:32</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">然后他看到我，说了一句<span class="key-info">"你不该来这里"</span></div>
+              <div class="msg-time">07:32</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">日有所思夜有所梦吧……你最近压力太大了</div>
+              <div class="msg-time">07:35</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">也许吧。但那个梦太真实了，连空气里<span class="clue-hint" onclick="Game.mark('CLUE_DREAM')">栀子花的味道都闻得到</span></div>
+              <div class="msg-time">07:36</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">栀子花？你宿舍楼下面那排不就是栀子花吗</div>
+              <div class="msg-time">07:38</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">对……你说得对。可能就是被花香影响了</div>
+              <div class="msg-time">07:39</div>
+            </div>
+          </div>
+
+          <div class="qq-date-sep"><span>2026年8月20日</span></div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">晚晚！好久没上QQ了。我跟你说个事，你还记得我之前说的那家<span class="clue-hint" onclick="Game.mark('CLUE_SUMING')">生物科技公司吗？就校园招聘那个</span></div>
+              <div class="msg-time">14:20</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">记得，叫什么来着……溯命科技？</div>
+              <div class="msg-time">14:35</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">对！我同学去面试了，说公司超级神秘。面试官问了一个很奇怪的问题：<span class="key-info">"如果可以回到过去，你最想改变什么？"</span></div>
+              <div class="msg-time">14:36</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">你觉得这个问题正常吗？一个生物科技公司问这种问题？</div>
+              <div class="msg-time">14:36</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">……也许是在测试心理素质？</div>
+              <div class="msg-time">14:40</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">不过如果是我，我会说<span class="key-info">什么都不想改变</span>。每件事都有它发生的原因</div>
+              <div class="msg-time">14:41</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">你可真乐观。换了我，肯定要说回到高考前一天把选择题答案再确认一遍😂</div>
+              <div class="msg-time">14:42</div>
+            </div>
+          </div>
+
+          <div class="qq-msg">
+            <div class="avatar" style="background:linear-gradient(135deg,#f093fb,#c471ed);">夏</div>
+            <div class="bubble-wrap">
+              <div class="bubble">对了你不会又熬夜了吧？我看到你<span class="clue-hint" onclick="Game.mark('CLUE_WEIBO')">微博凌晨三点还在发东西</span></div>
+              <div class="msg-time">14:43</div>
+            </div>
+          </div>
+
+          <div class="qq-msg self">
+            <div class="avatar" style="background:linear-gradient(135deg,#ff9ecf,#e07ab8);">晚</div>
+            <div class="bubble-wrap">
+              <div class="bubble">没……就是失眠</div>
+              <div class="msg-time">14:45</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="qq-input-bar">
+          <div class="tool-btn">😊</div>
+          <div class="tool-btn">⊕</div>
+          <div class="input-field">输入消息...</div>
+          <button class="send-btn">发送</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/common.js"></script>
+  <script>
+    var chat = document.getElementById('qq-chat');
+    chat.scrollTop = chat.scrollHeight;
+    Game.renderProgress();
+  </script>
+</body>
+</html>

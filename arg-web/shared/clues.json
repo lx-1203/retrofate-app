@@ -1,0 +1,79 @@
+{
+  "clue_001": {
+    "title": "温晚的异常感知",
+    "description": "温晚提到她能记得还没发生的事，暗示她经历过时间回溯",
+    "source": "QQ聊天：陆昭↔温晚",
+    "type": "conversation",
+    "unlocks": ["chat_lu_wen"]
+  },
+  "clue_002": {
+    "title": "TDS疾病报告",
+    "description": "时空错位综合征（Temporal Dissonance Syndrome）的内部报告",
+    "source": "浏览器：泄露文件",
+    "type": "document",
+    "unlocks": ["doc_tds_report"]
+  },
+  "clue_003": {
+    "title": "陆崇安的秘密",
+    "description": "陆崇安15年来一直在收集溯命公司的罪证",
+    "source": "QQ聊天：陆昭↔陆崇安",
+    "type": "conversation",
+    "unlocks": ["chat_lu_father"]
+  },
+  "clue_004": {
+    "title": "温怀瑜之死",
+    "description": "溯命公司股东温怀瑜意外身亡的新闻报道",
+    "source": "浏览器：新闻报道",
+    "type": "news",
+    "unlocks": ["news_huaiyu"]
+  },
+  "clue_005": {
+    "title": "沈若辞的警告",
+    "description": "温晚的母亲知道APP的存在，警告温晚不要使用",
+    "source": "QQ聊天：温晚↔沈若辞",
+    "type": "conversation",
+    "unlocks": ["chat_wen_mother"]
+  },
+  "clue_006": {
+    "title": "第三次回溯的真相",
+    "description": "陆昭第三次回溯遇见了三个不同时间线的温晚",
+    "source": "溯命APP：回溯记录",
+    "type": "app_data"
+  },
+  "clue_007": {
+    "title": "陆昭的告白",
+    "description": "陆昭写给温晚的备忘录，记录了他们的初遇",
+    "source": "备忘录",
+    "type": "note"
+  },
+  "clue_008": {
+    "title": "陆崇安的证据清单",
+    "description": "陆崇安秘密保存的公司罪证清单和存放地点",
+    "source": "备忘录",
+    "type": "note"
+  },
+  "clue_009": {
+    "title": "温晚的日记",
+    "description": "温晚第一次回溯前写下的日记",
+    "source": "备忘录",
+    "type": "note"
+  },
+  "clue_010": {
+    "title": "溯命公司的产品",
+    "description": "公司表面是量子健康监测，实际销售TDS抑制药物",
+    "source": "浏览器：公司官网",
+    "type": "document"
+  },
+  "clue_011": {
+    "title": "陆桂兰的信",
+    "description": "陆昭祖母留下的告别信，第一代实验对象",
+    "source": "文件管理器",
+    "type": "document"
+  },
+  "clue_012": {
+    "title": "药物副作用",
+    "description": "TDS抑制药物含有隐藏的长期危害",
+    "source": "浏览器：论坛帖子",
+    "type": "forum"
+  }
+}

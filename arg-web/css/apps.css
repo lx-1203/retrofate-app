@@ -1,0 +1,1142 @@
+/* apps.css — 各APP通用样式 */
+
+/* ====== QQ聊天 ====== */
+.qq-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ededed;
+}
+
+.qq-header {
+  background: #f7f7f7;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid #d6d6d6;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.qq-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qq-msg {
+  display: flex;
+  gap: 8px;
+  max-width: 80%;
+}
+
+.qq-msg.self {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.qq-msg .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: white;
+  font-weight: 600;
+}
+
+.qq-msg .bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  position: relative;
+}
+
+.qq-msg:not(.self) .bubble {
+  background: var(--qq-bubble-other);
+  color: #333;
+  border-top-left-radius: 4px;
+}
+
+.qq-msg.self .bubble {
+  background: var(--qq-bubble-self);
+  color: #333;
+  border-top-right-radius: 4px;
+}
+
+.qq-msg .msg-time {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  text-align: center;
+}
+
+.qq-msg.self .msg-time {
+  text-align: right;
+}
+
+.qq-chat-list {
+  background: #f7f7f7;
+}
+
+.qq-chat-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid #e5e5e5;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.qq-chat-item:active {
+  background: #e5e5e5;
+}
+
+.qq-chat-item .chat-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: white;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+.qq-chat-item .chat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.qq-chat-item .chat-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.qq-chat-item .chat-preview {
+  font-size: 13px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qq-chat-item .chat-time {
+  font-size: 12px;
+  color: #999;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.qq-locked-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 14px;
+  gap: 12px;
+}
+
+.qq-locked-overlay .lock-icon {
+  font-size: 40px;
+}
+
+/* ====== 浏览器 ====== */
+.browser-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+.browser-url-bar {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+  background: var(--browser-bar);
+  flex-shrink: 0;
+}
+
+.browser-url-input {
+  flex: 1;
+  background: var(--bg-tertiary);
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.browser-content {
+  flex: 1;
+  overflow-y: auto;
+  background: white;
+  padding: 16px;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.browser-content h1 {
+  font-size: 22px;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+.browser-content h2 {
+  font-size: 18px;
+  color: #333;
+  margin: 16px 0 8px;
+}
+
+.browser-content p {
+  margin-bottom: 12px;
+}
+
+.browser-content .article-meta {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.browser-content .redacted {
+  background: #333;
+  color: #333;
+  padding: 0 4px;
+  border-radius: 2px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.browser-content .redacted.revealed {
+  background: transparent;
+  color: var(--accent-red);
+}
+
+.browser-tabs {
+  display: flex;
+  overflow-x: auto;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.browser-tab {
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.browser-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ====== 文件管理器 ====== */
+.explorer-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+.explorer-path {
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.explorer-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.explorer-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.explorer-item:active {
+  background: rgba(255,255,255,0.05);
+}
+
+.explorer-item .item-icon {
+  font-size: 24px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.explorer-item .item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.explorer-item .item-name {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.explorer-item .item-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.explorer-item .item-arrow {
+  color: var(--text-tertiary);
+  font-size: 18px;
+}
+
+/* 文件内容查看 */
+.file-viewer {
+  padding: 20px 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.file-viewer .file-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.file-viewer .encrypted-content {
+  font-family: 'Courier New', monospace;
+  color: var(--accent-green);
+  background: rgba(0,0,0,0.3);
+  padding: 16px;
+  border-radius: 8px;
+  word-break: break-all;
+}
+
+.file-viewer .encrypted-hint {
+  color: var(--text-tertiary);
+  font-size: 13px;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* ====== 溯命APP ====== */
+.suming-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--suming-primary);
+}
+
+.suming-header-bar {
+  background: linear-gradient(135deg, var(--suming-primary), var(--suming-accent));
+  padding: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.suming-header-bar .app-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--suming-glow);
+  text-shadow: 0 0 20px rgba(0,212,255,0.3);
+  letter-spacing: 4px;
+}
+
+.suming-header-bar .app-subtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.suming-tabs {
+  display: flex;
+  background: rgba(15,52,96,0.5);
+  flex-shrink: 0;
+}
+
+.suming-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.suming-tab.active {
+  color: var(--suming-glow);
+  border-bottom-color: var(--suming-glow);
+}
+
+.suming-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.suming-record {
+  background: rgba(15,52,96,0.3);
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.suming-record:active {
+  border-color: var(--suming-glow);
+}
+
+.suming-record .record-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.suming-record .record-date {
+  font-size: 12px;
+  color: var(--suming-glow);
+  margin-bottom: 8px;
+}
+
+.suming-record .record-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.suming-record.locked {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* TDS健康仪表盘 */
+.tds-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tds-stat {
+  background: rgba(15,52,96,0.3);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.tds-stat .stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--suming-glow);
+}
+
+.tds-stat .stat-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.tds-stat.danger .stat-value {
+  color: var(--accent-red);
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ====== 备忘录 ====== */
+.notepad-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+}
+
+.notepad-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.notepad-item {
+  padding: 14px 16px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+}
+
+.notepad-item:active {
+  background: rgba(255,255,255,0.05);
+}
+
+.notepad-item .note-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.notepad-item .note-preview {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notepad-item .note-date {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.notepad-item.locked .note-title {
+  color: var(--text-tertiary);
+}
+
+.notepad-item.locked::after {
+  content: '🔒';
+  float: right;
+}
+
+.notepad-viewer {
+  padding: 20px 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.notepad-viewer .viewer-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.notepad-viewer .viewer-content {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+/* ====== 溯命APP 真实模式扩展 ====== */
+.real-mode .suming-header-bar {
+  background: linear-gradient(135deg, #0a0a2e, #1a1a3e);
+  border-bottom: 1px solid rgba(0,212,255,0.2);
+}
+
+.real-mode .app-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--suming-glow);
+  text-shadow: 0 0 20px rgba(0,212,255,0.4);
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.real-mode .app-real-badge {
+  font-size: 10px;
+  color: var(--accent-green);
+  text-align: center;
+  margin-top: 4px;
+  letter-spacing: 1px;
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ====== 溯命医药（伪装界面） — 手机APP风格 ====== */
+.surface-mode {
+  background: #f5f6f8;
+  color: #333;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pharma-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 16px;
+  background: #00b578;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pharma-signal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pharma-header {
+  background: linear-gradient(135deg, #00b578, #00a06a);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pharma-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pharma-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pharma-app-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.pharma-app-slogan {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 2px;
+}
+
+.pharma-header-actions {
+  display: flex;
+  gap: 14px;
+}
+
+/* 内容区 */
+.pharma-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  background: #f5f6f8;
+}
+
+.pharma-content::-webkit-scrollbar {
+  width: 0;
+}
+
+/* 搜索栏 */
+.pharma-search {
+  margin: 12px 16px;
+  background: white;
+  border-radius: 20px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #999;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* Banner */
+.pharma-banner {
+  margin: 0 16px 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.pharma-banner-slide {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 110px;
+}
+
+.pharma-banner-content {
+  flex: 1;
+}
+
+.pharma-banner-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.pharma-banner-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+}
+
+.pharma-banner-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.8);
+  margin-top: 6px;
+}
+
+.pharma-banner-icon {
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+/* 分类网格 */
+.pharma-categories {
+  display: flex;
+  justify-content: space-around;
+  padding: 16px;
+  background: white;
+  margin: 0 0 12px;
+  border-radius: 0;
+}
+
+.pharma-cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #555;
+}
+
+.pharma-cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 通用区块 */
+.pharma-section {
+  background: white;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.pharma-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pharma-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.pharma-section-more {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 限时秒杀 */
+.pharma-flash-sale {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pharma-sale-item {
+  flex-shrink: 0;
+  width: 110px;
+  text-align: center;
+  padding: 12px 8px;
+  background: #fff8f5;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid #ffeee8;
+}
+
+.pharma-sale-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #ff4d4f;
+  color: white;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.pharma-sale-icon {
+  font-size: 28px;
+  margin: 6px 0;
+}
+
+.pharma-sale-name {
+  font-size: 12px;
+  color: #333;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pharma-sale-spec {
+  font-size: 10px;
+  color: #999;
+  margin: 4px 0;
+}
+
+.pharma-price-now {
+  color: #ff4d4f;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pharma-price-old {
+  color: #ccc;
+  font-size: 11px;
+  text-decoration: line-through;
+  margin-left: 4px;
+}
+
+/* 热销推荐 */
+.pharma-hot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pharma-hot-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pharma-hot-item:last-child {
+  border-bottom: none;
+}
+
+.pharma-hot-img {
+  font-size: 36px;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pharma-hot-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pharma-hot-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.pharma-hot-desc {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pharma-hot-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+}
+
+.pharma-hot-sales {
+  font-size: 11px;
+  color: #ccc;
+}
+
+/* 文章 */
+.pharma-article {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pharma-article:last-child {
+  border-bottom: none;
+}
+
+.pharma-article-title {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.pharma-article-meta {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+/* 底部Tab栏 */
+.pharma-tab-bar {
+  display: flex;
+  background: white;
+  border-top: 1px solid #e8e8e8;
+  flex-shrink: 0;
+  padding: 6px 0 10px;
+}
+
+.pharma-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.pharma-tab.active {
+  color: #00b578;
+}
+
+.pharma-tab span {
+  font-weight: 500;
+}
+
+/* 论坛 */
+.pharma-forum-tabs {
+  display: flex;
+  background: white;
+  padding: 0 16px;
+  gap: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.pharma-forum-tab {
+  padding: 12px 0;
+  font-size: 14px;
+  color: #999;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.pharma-forum-tab.active {
+  color: #1a1a1a;
+  font-weight: 600;
+  border-bottom-color: #00b578;
+}
+
+.pharma-post {
+  background: white;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+
+.pharma-post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pharma-post-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: white;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.pharma-post-user {
+  flex: 1;
+  min-width: 0;
+}
+
+.pharma-post-username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.pharma-post-time {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.pharma-post-tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.pharma-post-tag.official {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+.pharma-post-body {
+  margin-bottom: 10px;
+}
+
+.pharma-post-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.pharma-post-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pharma-post-footer {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* 我的页面 */
+.pharma-mine-header {
+  background: linear-gradient(135deg, #00b578, #00a06a);
+  padding: 30px 20px 24px;
+  text-align: center;
+}
+
+.pharma-mine-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pharma-mine-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+}
+
+.pharma-mine-vip {
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+
+.pharma-mine-stats {
+  display: flex;
+  background: white;
+  padding: 16px 0;
+  margin-bottom: 10px;
+}
+
+.pharma-mine-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #999;
+}
+
+.pharma-mine-stat-val {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.pharma-mine-menu {
+  background: white;
+}
+
+.pharma-mine-menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+}
+
+.pharma-mine-menu-item:active {
+  background: #f8f8f8;
+}
+
+.pharma-mine-arrow {
+  color: #ccc;
+  font-size: 16px;
+}
